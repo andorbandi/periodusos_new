@@ -1,0 +1,31 @@
+<h2>Kémiai elemek</h2>
+
+<table class="table table-striped table-info">
+    <thead>
+        <tr>
+            <th>Név</th>
+            <th>Vegyjel</th>
+            <th>Rendszám</th>
+            <th>Atomtömeg</th>
+            <th>Állapot</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(element of periodicList(); track element.rendszam) {
+            <tr>
+                <td>
+                    {{ element.nev }}
+                    @if(element.rendszam < 5) {
+                        <span class="badge text-bg-success">Könnyű elem</span>
+                    }
+                </td>
+                <td>{{ element.vegyjel }}</td>
+                <td>{{ element.rendszam }}</td>
+                <td>{{ element.atomtomeg }}</td>
+                <td>{{ element.allapot }}</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+Gáz állapotú elemek: {{ szurGazAllapotuElemek().length }}
